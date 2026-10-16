@@ -1,42 +1,158 @@
 @import "tailwindcss";
 
-@theme {
-  --color-bg-primary: #1E2025;
-  --color-bg-secondary: #29343D;
-  --color-bg-elevated: #3C5665;
-  --color-border: #5A7480;
-  --color-text-muted: #92A4B1;
-  --color-text-primary: #FFFFFF;
-  --color-accent: #60A5FA;
-  --color-accent-hover: #93C5FD;
-}
-
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+:root {
+  --bg-primary: #1E2025;
+  --bg-secondary: #29343D;
+  --bg-elevated: #3C5665;
+  --border: #5A7480;
+  --text-muted: #92A4B1;
+  --text-primary: #FFFFFF;
+  --accent: #60A5FA;
+  --accent-purple: #A78BFA;
+  --accent-teal: #2DD4BF;
+  --font-display: var(--font-syne);
+  --font-body: var(--font-inter);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background-color: #1E2025;
-  color: #FFFFFF;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  min-height: 100vh;
-}
-
-::selection {
-  background: #60A5FA33;
-}
-
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
   background: #1E2025;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body), -apple-system, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #3C5665;
-  border-radius: 3px;
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--bg-elevated); border-radius: 2px; }
+
+/* Selection */
+::selection { background: #60A5FA30; color: #fff; }
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes cycleWord {
+  0%, 25%   { opacity: 1; transform: translateY(0); }
+  30%, 95%  { opacity: 0; transform: translateY(-20px); }
+  100%      { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow-purple {
+  0%, 100% { box-shadow: 0 0 40px #A78BFA20, 0 0 80px #A78BFA10; }
+  50%       { box-shadow: 0 0 60px #A78BFA35, 0 0 120px #A78BFA20; }
+}
+
+@keyframes pulse-glow-teal {
+  0%, 100% { box-shadow: 0 0 40px #2DD4BF20, 0 0 80px #2DD4BF10; }
+  50%       { box-shadow: 0 0 60px #2DD4BF35, 0 0 120px #2DD4BF20; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes borderPulse {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 1; }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Reusable classes */
+.font-display { font-family: var(--font-display), sans-serif; }
+.font-body    { font-family: var(--font-body), sans-serif; }
+
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #fff 0%, #92A4B1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-accent {
+  background: linear-gradient(135deg, #60A5FA 0%, #A78BFA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glow-purple {
+  animation: pulse-glow-purple 4s ease-in-out infinite;
+}
+
+.glow-teal {
+  animation: pulse-glow-teal 4s ease-in-out infinite;
+}
+
+.glass {
+  background: rgba(41, 52, 61, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(90, 116, 128, 0.3);
+}
+
+.shimmer-btn {
+  background: linear-gradient(
+    90deg,
+    #60A5FA 0%,
+    #A78BFA 25%,
+    #60A5FA 50%,
+    #A78BFA 75%,
+    #60A5FA 100%
+  );
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
