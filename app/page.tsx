@@ -339,9 +339,9 @@ export default function HomePage() {
             className="problem-grid"
           >
             {[
-              { icon: "⚡", h: "AI code that almost works", b: "You get an error. You paste it back. Repeat. For hours." },
-              { icon: "🔀", h: "Ten tools, zero flow", b: "ChatGPT, Canva, Buffer, Notion… you spend more time switching than creating." },
-              { icon: "📉", h: "Ideas that never ship", b: "Great content stays in drafts. Great code stays broken. ZoriaAI changes that." },
+              { icon: "", h: "AI code that almost works", b: "You get an error. You paste it back. Repeat. For hours." },
+              { icon: "", h: "Ten tools, zero flow", b: "ChatGPT, Canva, Buffer, Notion… you spend more time switching than creating." },
+              { icon: "", h: "Ideas that never ship", b: "Great content stays in drafts. Great code stays broken. ZoriaAI changes that." },
             ].map((item) => (
               <motion.div key={item.h} variants={fadeUp}
                 whileHover={{ y: -4, borderColor: "rgba(96,165,250,0.3)" }}
@@ -678,7 +678,7 @@ export default function HomePage() {
           Zoria<span style={{ color: "#60a5fa" }}>AI</span>
         </div>
         <div style={{ color: "rgba(255,255,255,0.2)", fontSize: "0.82rem", fontFamily: "var(--font-body)" }}>
-          © {new Date().getFullYear()} ZoriaAI. Built with 🔥 in Nigeria.
+          © {new Date().getFullYear()} ZoriaAI. Built with in Nigeria.
         </div>
         <div style={{ display: "flex", gap: "1.5rem" }}>
           {["Twitter", "GitHub", "LinkedIn"].map((s) => (
