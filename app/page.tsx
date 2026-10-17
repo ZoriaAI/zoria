@@ -1,5 +1,5 @@
 "use client";
-
+import ZoriaLogo from "@/components/ZoriaLogo";
 import dynamic from "next/dynamic";
 import { useRef, useState, useEffect } from "react";
 import {
@@ -133,8 +133,6 @@ const TESTIMONIALS = [
 
 /* ── Main page ────────────────────────────────── */
 export default function HomePage() {
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -166,8 +164,11 @@ export default function HomePage() {
           borderBottom: scrolled ? "1px solid rgba(255,255,255,0.06)" : "1px solid transparent",
         }}
       >
-        <div className="font-display" style={{ fontSize: "1.5rem", fontWeight: 800, letterSpacing: "-0.03em" }}>
-          Zoria<span style={{ color: "#60a5fa" }}>AI</span>
+        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <ZoriaLogo size={34} />
+          <span style={{ fontWeight: 800, fontSize: "1.1rem", letterSpacing: "-0.03em" }}>
+            ZoriaAI
+          </span>
         </div>
 
         {/* Desktop links */}
@@ -180,12 +181,12 @@ export default function HomePage() {
               {label}
             </motion.a>
           ))}
-          <motion.a href="#waitlist"
+          <motion.a href="#pricing"
             whileHover={{ scale: 1.04, boxShadow: "0 0 24px rgba(96,165,250,0.5)" }}
             whileTap={{ scale: 0.97 }}
             style={{ padding: "0.5rem 1.25rem", borderRadius: "8px", background: "linear-gradient(135deg,#60a5fa,#a78bfa)", color: "#0a0f1e", fontWeight: 700, fontSize: "0.875rem", textDecoration: "none", fontFamily: "var(--font-display)" }}
           >
-            Get access
+            Upgrade Plan
           </motion.a>
         </div>
 
@@ -224,10 +225,10 @@ export default function HomePage() {
                 {label}
               </a>
             ))}
-            <a href="#waitlist" onClick={() => setMenuOpen(false)}
+            <a href="#pricing" onClick={() => setMenuOpen(false)}
               style={{ padding: "0.75rem 1.25rem", borderRadius: "10px", background: "linear-gradient(135deg,#60a5fa,#a78bfa)", color: "#0a0f1e", fontWeight: 700, textAlign: "center", textDecoration: "none", fontFamily: "var(--font-display)" }}
             >
-              Get early access →
+              Get Started →
             </a>
           </motion.div>
         )}
@@ -264,7 +265,7 @@ export default function HomePage() {
                 style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.4rem 1.1rem", borderRadius: "999px", border: "1px solid rgba(96,165,250,0.35)", background: "rgba(96,165,250,0.08)", fontSize: "0.8rem", color: "#93c5fd", fontFamily: "var(--font-body)" }}
               >
                 <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#60a5fa", display: "inline-block" }} />
-                Early access — free to join
+                Now live — start free, no credit card
               </motion.span>
             </motion.div>
 
@@ -287,8 +288,7 @@ export default function HomePage() {
 
             {/* CTAs */}
             <motion.div variants={fadeUp} style={{ display: "flex", gap: "1rem", flexWrap: "wrap", justifyContent: "center" }}>
-              <MagButton href="#waitlist" variant="primary">Join the waitlist →</MagButton>
-              <MagButton href="#build" variant="ghost">See how it works</MagButton>
+              <MagButton href="#build" variant="primary">Get Started →</MagButton>
             </motion.div>
           </motion.div>
         </motion.div>
@@ -314,9 +314,9 @@ export default function HomePage() {
           transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
           style={{ display: "flex", gap: "4rem", whiteSpace: "nowrap" }}
         >
-          {[...Array(2)].flatMap(() =>
-            ["OpenAI", "Anthropic", "Vercel", "Supabase", "React", "Next.js", "TypeScript", "Python", "FastAPI", "Tailwind"].map((t) => (
-              <span key={Math.random()} style={{ fontSize: "0.8rem", fontWeight: 600, color: "rgba(255,255,255,0.2)", letterSpacing: "0.1em", fontFamily: "var(--font-display)", textTransform: "uppercase" as const }}>{t}</span>
+          {[...Array(2)].flatMap((_, repeatIdx) =>
+            ["OpenAI", "Anthropic", "Vercel", "Supabase", "React", "Next.js", "TypeScript", "Python", "FastAPI", "Tailwind"].map((t, i) => (
+              <span key={`${repeatIdx}-${i}`} style={{ fontSize: "0.8rem", fontWeight: 600, color: "rgba(255,255,255,0.2)", letterSpacing: "0.1em", fontFamily: "var(--font-display)", textTransform: "uppercase" as const }}>{t}</span>
             ))
           )}
         </motion.div>
@@ -368,7 +368,6 @@ export default function HomePage() {
             </h2>
           </motion.div>
 
-          {/* ← className="feature-grid" HERE */}
           <motion.div variants={stagger} className="feature-grid"
             style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2rem", alignItems: "start" }}
           >
@@ -444,7 +443,6 @@ export default function HomePage() {
             </h2>
           </motion.div>
 
-          {/* ← className="feature-grid" HERE */}
           <motion.div variants={stagger} className="feature-grid"
             style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2rem", alignItems: "start" }}
           >
@@ -458,11 +456,11 @@ export default function HomePage() {
                   ZoriaAI Create — Content Studio
                 </div>
                 <div style={{ padding: "1.5rem", display: "flex", flexDirection: "column", gap: "0.875rem" }}>
-                  <div style={{ color: "rgba(255,255,255,0.25)", fontSize: "0.8rem", fontFamily: "monospace", marginBottom: "0.25rem" }}>Input: &quot;Launching ZoriaAI waitlist today&quot;</div>
+                  <div style={{ color: "rgba(255,255,255,0.25)", fontSize: "0.8rem", fontFamily: "monospace", marginBottom: "0.25rem" }}>Input: &quot;Launching ZoriaAI — your AI workspace&quot;</div>
                   {[
-                    { platform: "Twitter / X", color: "#60a5fa", text: "We just opened the ZoriaAI waitlist 🚀 One workspace for developers and creators. Free early access. Link in bio." },
-                    { platform: "LinkedIn", color: "#a78bfa", text: "After months of building, we're opening early access to ZoriaAI — the workspace that replaces 10 tools for devs and creators." },
-                    { platform: "Instagram caption", color: "#2dd4bf", text: "One idea. Every platform. Zero extra effort. Join ZoriaAI. 🔥" },
+                    { platform: "Twitter / X", color: "#60a5fa", text: "We just launched ZoriaAI 🚀 One workspace for developers and creators. Debug code, create content, ship faster. Free to get started. Link in bio." },
+                    { platform: "LinkedIn", color: "#a78bfa", text: "After months of building, ZoriaAI is live — the workspace that replaces 10 tools for devs and creators. Start today, no card needed." },
+                    { platform: "Instagram caption", color: "#2dd4bf", text: "One idea. Every platform. Zero extra effort. ZoriaAI is here. 🔥" },
                     { platform: "Newsletter hook", color: "#f472b6", text: "Most AI tools generate content. None of them help you ship it. ZoriaAI does both." },
                   ].map((item, i) => (
                     <motion.div key={item.platform}
@@ -505,7 +503,6 @@ export default function HomePage() {
 
       {/* ── STATS ───────────────────────────────── */}
       <section style={{ padding: "6rem 2rem", background: "linear-gradient(180deg,transparent 0%,rgba(96,165,250,0.03) 50%,transparent 100%)", borderTop: "1px solid rgba(255,255,255,0.05)", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
-        {/* ← className="stats-grid" HERE */}
         <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-80px" }}
           className="stats-grid"
           style={{ maxWidth: "900px", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: "1rem", textAlign: "center" }}
@@ -514,7 +511,7 @@ export default function HomePage() {
             { n: 66, s: "%", label: "of devs frustrated by AI code that almost works" },
             { n: 10, s: "+", label: "tools replaced by one ZoriaAI workspace" },
             { n: 3, s: "×", label: "faster content output for creators" },
-            { n: 200, s: "+", label: "developers already on the waitlist" },
+            { n: 200, s: "+", label: "developers already building with ZoriaAI" },
           ].map((stat) => (
             <motion.div key={stat.label} variants={fadeUp} style={{ padding: "1.5rem 1rem" }}>
               <div className="font-display" style={{ fontSize: "clamp(2rem, 4vw, 3.5rem)", fontWeight: 800, lineHeight: 1, background: "linear-gradient(135deg,#60a5fa,#a78bfa)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text", marginBottom: "0.75rem" }}>
@@ -561,9 +558,8 @@ export default function HomePage() {
       <section style={{ padding: "6rem 2rem", background: "rgba(255,255,255,0.01)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
         <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-80px" }} style={{ maxWidth: "1100px", margin: "0 auto" }}>
           <motion.h2 variants={fadeUp} className="font-display" style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 800, letterSpacing: "-0.03em", textAlign: "center", marginBottom: "3rem" }}>
-            Early access, early fans
+            Loved by builders
           </motion.h2>
-          {/* ← className="testimonials-grid" HERE */}
           <motion.div variants={stagger} className="testimonials-grid"
             style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: "1.25rem" }}
           >
@@ -593,14 +589,13 @@ export default function HomePage() {
       <section id="pricing" style={{ padding: "8rem 2rem", maxWidth: "800px", margin: "0 auto", textAlign: "center" }}>
         <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-80px" }}>
           <motion.h2 variants={fadeUp} className="font-display" style={{ fontSize: "clamp(2rem, 5vw, 3rem)", fontWeight: 800, letterSpacing: "-0.03em", marginBottom: "0.75rem" }}>Simple pricing</motion.h2>
-          <motion.p variants={fadeUp} style={{ color: "rgba(255,255,255,0.35)", marginBottom: "3.5rem", fontFamily: "var(--font-body)" }}>Free during early access. No credit card required.</motion.p>
-          {/* ← className="pricing-grid" HERE */}
+          <motion.p variants={fadeUp} style={{ color: "rgba(255,255,255,0.35)", marginBottom: "3.5rem", fontFamily: "var(--font-body)" }}>Start free. Upgrade when you&apos;re ready. No surprises.</motion.p>
           <motion.div variants={stagger} className="pricing-grid"
             style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.5rem" }}
           >
             {[
-              { name: "Early Access", price: "Free", desc: "Everything during early access.", color: "#60a5fa", features: ["ZoriaAI Build — full access", "ZoriaAI Create — full access", "Unlimited requests", "Priority support", "Shape the product roadmap"], cta: "Join for free", primary: false },
-              { name: "Pro", price: "Coming soon", desc: "For power users who ship every day.", color: "#a78bfa", features: ["Everything in Early Access", "Custom AI voice training", "Team workspace", "API access", "Advanced analytics"], cta: "Get notified", primary: true },
+              { name: "Free", price: "$0", desc: "Everything you need to get started.", color: "#60a5fa", features: ["ZoriaAI Build — full access", "ZoriaAI Create — full access", "50 requests per day", "Community support", "Access to all core features"], cta: "Get Started", primary: false },
+              { name: "Pro", price: "Coming soon", desc: "For power users who ship every day.", color: "#a78bfa", features: ["Everything in Free", "Custom AI voice training", "Team workspace", "API access", "Advanced analytics"], cta: "Get notified", primary: true },
             ].map((plan) => (
               <motion.div key={plan.name} variants={fadeUp} whileHover={{ y: -6 }}
                 style={{ padding: "2.25rem", borderRadius: "20px", background: plan.primary ? `linear-gradient(135deg,${plan.color}15,rgba(255,255,255,0.03))` : "rgba(255,255,255,0.03)", border: `1px solid ${plan.color}${plan.primary ? "40" : "20"}`, textAlign: "left", transition: "transform 0.3s", boxShadow: plan.primary ? `0 0 60px ${plan.color}15` : "none", cursor: "default" }}
@@ -615,7 +610,7 @@ export default function HomePage() {
                     </li>
                   ))}
                 </ul>
-                <motion.a href="#waitlist" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
+                <motion.a href="#" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
                   style={{ display: "block", padding: "0.875rem", borderRadius: "10px", textAlign: "center", textDecoration: "none", fontWeight: 700, fontFamily: "var(--font-display)", fontSize: "0.9rem", background: plan.primary ? `linear-gradient(135deg,${plan.color},#2dd4bf)` : "rgba(255,255,255,0.06)", color: plan.primary ? "#0a0f1e" : "rgba(255,255,255,0.7)", border: plan.primary ? "none" : `1px solid ${plan.color}30` }}
                 >
                   {plan.cta}
@@ -626,68 +621,99 @@ export default function HomePage() {
         </motion.div>
       </section>
 
-      {/* ── WAITLIST CTA ─────────────────────────── */}
-      <section id="waitlist" style={{ padding: "10rem 2rem", textAlign: "center", position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: "600px", height: "600px", borderRadius: "50%", background: "radial-gradient(circle,rgba(96,165,250,0.08) 0%,rgba(167,139,250,0.05) 40%,transparent 70%)", pointerEvents: "none" }} />
+      {/* ── START BUILDING CTA ─────────────────── */}
+      <section style={{ padding: "10rem 2rem", textAlign: "center", position: "relative", overflow: "hidden" }}>
+        {/* Background glow */}
+        <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: "700px", height: "700px", borderRadius: "50%", background: "radial-gradient(circle,rgba(96,165,250,0.07) 0%,rgba(167,139,250,0.04) 40%,transparent 70%)", pointerEvents: "none" }} />
+
         <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true }} style={{ position: "relative", zIndex: 1 }}>
+          {/* Heading */}
           <motion.h2 variants={fadeUp} className="font-display"
-            style={{ fontSize: "clamp(2.5rem, 7vw, 5rem)", fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1, marginBottom: "1.25rem" }}
+            style={{ fontSize: "clamp(2.5rem, 7vw, 5rem)", fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1.05, marginBottom: "1.25rem" }}
           >
-            <span style={{ background: "linear-gradient(135deg,#fff 0%,rgba(255,255,255,0.5) 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
-              Be first in.
+            <span style={{ background: "linear-gradient(135deg,#fff 0%,rgba(255,255,255,0.55) 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+              Your AI workspace<br />is ready.
             </span>
           </motion.h2>
-          <motion.p variants={fadeUp} style={{ color: "rgba(255,255,255,0.35)", maxWidth: "440px", margin: "0 auto 2.5rem", lineHeight: 1.7, fontFamily: "var(--font-body)" }}>
-            Join the ZoriaAI waitlist. Free during early access. No credit card. No noise. Just early access.
+
+          <motion.p variants={fadeUp} style={{ color: "rgba(255,255,255,0.35)", maxWidth: "480px", margin: "0 auto 3.5rem", lineHeight: 1.7, fontFamily: "var(--font-body)", fontSize: "1.05rem" }}>
+            Stop switching between tools. Start in seconds — no setup, no credit card, no noise.
           </motion.p>
-          <motion.div variants={fadeUp} style={{ display: "flex", gap: "0.75rem", justifyContent: "center", flexWrap: "wrap" }}>
-            <AnimatePresence mode="wait">
-              {submitted ? (
-                <motion.div key="thanks" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
-                  style={{ padding: "1rem 2rem", borderRadius: "12px", background: "rgba(45,212,191,0.1)", border: "1px solid rgba(45,212,191,0.3)", color: "#2dd4bf", fontFamily: "var(--font-display)", fontWeight: 600 }}
-                >
-                  ✓ You&apos;re on the list. We&apos;ll reach out soon.
-                </motion.div>
-              ) : (
-                <motion.div key="form" style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
-                  <motion.input
-                    type="email" placeholder="your@email.com" value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    onKeyDown={(e) => { if (e.key === "Enter" && email.includes("@")) setSubmitted(true); }}
-                    whileFocus={{ borderColor: "#60a5fa", boxShadow: "0 0 20px rgba(96,165,250,0.2)" }}
-                    style={{ flex: 1, minWidth: "260px", padding: "0.9rem 1.25rem", borderRadius: "12px", border: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.04)", color: "#fff", fontSize: "0.95rem", fontFamily: "var(--font-body)", outline: "none" }}
-                  />
-                  <motion.button
-                    whileHover={{ scale: 1.04, boxShadow: "0 0 40px rgba(96,165,250,0.5)" }}
-                    whileTap={{ scale: 0.97 }}
-                    onClick={() => { if (email.includes("@")) setSubmitted(true); }}
-                    style={{ padding: "0.9rem 2rem", borderRadius: "12px", border: "none", background: "linear-gradient(135deg,#60a5fa,#a78bfa)", color: "#0a0f1e", fontWeight: 700, fontSize: "0.95rem", cursor: "pointer", fontFamily: "var(--font-display)" }}
-                  >
-                    Join waitlist
-                  </motion.button>
-                </motion.div>
-              )}
-            </AnimatePresence>
+
+          {/* Feature pick cards */}
+          <motion.div variants={stagger}
+            style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "1.25rem", maxWidth: "680px", margin: "0 auto 3rem" }}
+            className="pricing-grid"
+          >
+            {[
+              {
+                label: "For Developers",
+                title: "Start with Build",
+                body: "Paste your error. Get a clear explanation and a working fix — instantly.",
+                color: "#a78bfa",
+                icon: "⚡",
+              },
+              {
+                label: "For Creators",
+                title: "Start with Create",
+                body: "Drop your idea. Get content ready for every platform in under 2 minutes.",
+                color: "#2dd4bf",
+                icon: "✦",
+              },
+            ].map((card) => (
+              <motion.a key={card.title} href="#"
+                variants={fadeUp}
+                whileHover={{ y: -6, borderColor: `${card.color}50`, boxShadow: `0 0 40px ${card.color}18` }}
+                style={{
+                  padding: "2rem 1.75rem", borderRadius: "18px",
+                  background: `linear-gradient(135deg,${card.color}10,rgba(255,255,255,0.02))`,
+                  border: `1px solid ${card.color}25`,
+                  textAlign: "left", textDecoration: "none",
+                  transition: "border-color 0.3s, box-shadow 0.3s, transform 0.3s",
+                  display: "block", cursor: "pointer",
+                }}
+              >
+                <div style={{ fontSize: "1.5rem", marginBottom: "0.75rem" }}>{card.icon}</div>
+                <div style={{ fontSize: "0.72rem", color: card.color, fontFamily: "var(--font-body)", fontWeight: 600, letterSpacing: "0.08em", marginBottom: "0.4rem", textTransform: "uppercase" as const }}>{card.label}</div>
+                <div className="font-display" style={{ fontWeight: 700, fontSize: "1.15rem", marginBottom: "0.6rem", color: "#fff" }}>{card.title}</div>
+                <div style={{ color: "rgba(255,255,255,0.35)", fontSize: "0.85rem", lineHeight: 1.6, fontFamily: "var(--font-body)" }}>{card.body}</div>
+                <div style={{ marginTop: "1.25rem", color: card.color, fontSize: "0.85rem", fontWeight: 700, fontFamily: "var(--font-display)" }}>
+                  Get started →
+                </div>
+              </motion.a>
+            ))}
           </motion.div>
+
+          {/* Main CTA button */}
+          <motion.div variants={fadeUp}>
+            <MagButton href="#" variant="primary">
+              Launch ZoriaAI — it&apos;s free →
+            </MagButton>
+          </motion.div>
+
+          <motion.p variants={fadeUp} style={{ color: "rgba(255,255,255,0.2)", fontSize: "0.8rem", marginTop: "1.25rem", fontFamily: "var(--font-body)" }}>
+            No credit card. No setup. Start in seconds.
+          </motion.p>
         </motion.div>
       </section>
 
       {/* ── FOOTER ──────────────────────────────── */}
       <footer style={{ padding: "2.5rem 2rem", borderTop: "1px solid rgba(255,255,255,0.06)", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "1rem" }}>
-        <div className="font-display" style={{ fontWeight: 800, fontSize: "1.1rem" }}>
-          Zoria<span style={{ color: "#60a5fa" }}>AI</span>
-        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+  <ZoriaLogo size={28} />
+  <span className="font-display" style={{ fontWeight: 800, fontSize: "1.1rem" }}>
+    Zoria<span style={{ color: "#60a5fa" }}>AI</span>
+  </span>
+</div>
         <div style={{ color: "rgba(255,255,255,0.2)", fontSize: "0.82rem", fontFamily: "var(--font-body)" }}>
-          © {new Date().getFullYear()} ZoriaAI. Built with in Nigeria.
+          © 2026 ZoriaAI. Built with ♥ in Nigeria.
         </div>
-        <div style={{ display: "flex", gap: "1.5rem" }}>
-          {["Twitter", "GitHub", "LinkedIn"].map((s) => (
-            <a key={s} href="#" style={{ color: "rgba(255,255,255,0.25)", fontSize: "0.82rem", textDecoration: "none", fontFamily: "var(--font-body)", transition: "color 0.2s" }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.25)")}
-            >{s}</a>
-          ))}
-        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+  <ZoriaLogo size={28} />
+  <span className="font-display" style={{ fontWeight: 800, fontSize: "1.1rem" }}>
+    Zoria<span style={{ color: "#60a5fa" }}>AI</span>
+  </span>
+</div>
       </footer>
     </div>
   );
