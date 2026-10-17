@@ -225,7 +225,7 @@ export default function HomePage() {
                 {label}
               </a>
             ))}
-            <a href="#pricing" onClick={() => setMenuOpen(false)}
+            <a href="/signup" onClick={() => setMenuOpen(false)}
               style={{ padding: "0.75rem 1.25rem", borderRadius: "10px", background: "linear-gradient(135deg,#60a5fa,#a78bfa)", color: "#0a0f1e", fontWeight: 700, textAlign: "center", textDecoration: "none", fontFamily: "var(--font-display)" }}
             >
               Get Started →
@@ -288,7 +288,7 @@ export default function HomePage() {
 
             {/* CTAs */}
             <motion.div variants={fadeUp} style={{ display: "flex", gap: "1rem", flexWrap: "wrap", justifyContent: "center" }}>
-              <MagButton href="#build" variant="primary">Get Started →</MagButton>
+              <MagButton href="/signup" variant="primary">Get Started →</MagButton>
             </motion.div>
           </motion.div>
         </motion.div>
@@ -610,7 +610,7 @@ export default function HomePage() {
                     </li>
                   ))}
                 </ul>
-                <motion.a href="#" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
+                <motion.a href="/signup" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
                   style={{ display: "block", padding: "0.875rem", borderRadius: "10px", textAlign: "center", textDecoration: "none", fontWeight: 700, fontFamily: "var(--font-display)", fontSize: "0.9rem", background: plan.primary ? `linear-gradient(135deg,${plan.color},#2dd4bf)` : "rgba(255,255,255,0.06)", color: plan.primary ? "#0a0f1e" : "rgba(255,255,255,0.7)", border: plan.primary ? "none" : `1px solid ${plan.color}30` }}
                 >
                   {plan.cta}
@@ -686,7 +686,7 @@ export default function HomePage() {
 
           {/* Main CTA button */}
           <motion.div variants={fadeUp}>
-            <MagButton href="#" variant="primary">
+            <MagButton href="/signup" variant="primary">
               Launch ZoriaAI — it&apos;s free →
             </MagButton>
           </motion.div>
@@ -696,6 +696,10 @@ export default function HomePage() {
           </motion.p>
         </motion.div>
       </section>
+
+      <MagButton href="/signup" variant="primary">
+  Launch ZoriaAI — it&apos;s free →
+</MagButton>
 
       {/* ── FOOTER ──────────────────────────────── */}
       <footer style={{ padding: "2.5rem 2rem", borderTop: "1px solid rgba(255,255,255,0.06)", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "1rem" }}>
