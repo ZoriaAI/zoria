@@ -172,9 +172,9 @@ Contributions are welcome! Please open an issue first to discuss what you'd like
 Distributed under the MIT License. See [`LICENSE`](LICENSE) for more information.
 
 ---
-
+<!-- 
 <div align="center">
 
 Built with ♥ in Nigeria 🇳🇬
 
-</div>
+</div> -->
