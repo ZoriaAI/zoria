@@ -708,7 +708,7 @@ export default function HomePage() {
         <div style={{ color: "rgba(255,255,255,0.2)", fontSize: "0.82rem", fontFamily: "var(--font-body)" }}>
           © 2026 ZoriaAI. Built with ♥ in Nigeria.
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}> 
   <ZoriaLogo size={28} />
   <span className="font-display" style={{ fontWeight: 800, fontSize: "1.1rem" }}>
     Zoria<span style={{ color: "#60a5fa" }}>AI</span>
