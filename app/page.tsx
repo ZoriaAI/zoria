@@ -697,9 +697,14 @@ export default function HomePage() {
         </motion.div>
       </section>
 
-      <MagButton href="/signup" variant="primary">
+      <motion.a
+  href="/signup"
+  whileHover={{ scale: 1.04, boxShadow: "0 0 40px rgba(96,165,250,0.5)" }}
+  whileTap={{ scale: 0.97 }}
+  style={{ padding: "0.875rem 2rem", borderRadius: "12px", background: "linear-gradient(135deg,#60a5fa 0%,#a78bfa 100%)", color: "#0a0f1e", fontWeight: 700, fontSize: "1rem", textDecoration: "none", display: "inline-block", fontFamily: "var(--font-display)", boxShadow: "0 0 30px rgba(96,165,250,0.35)" }}
+>
   Launch ZoriaAI — it&apos;s free →
-</MagButton>
+</motion.a>
 
       {/* ── FOOTER ──────────────────────────────── */}
       <footer style={{ padding: "2.5rem 2rem", borderTop: "1px solid rgba(255,255,255,0.06)", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "1rem" }}>

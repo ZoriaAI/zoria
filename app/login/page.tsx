@@ -132,8 +132,9 @@ export default function LoginPage() {
                 Email address
               </label>
               <input
-                type="email"
-                placeholder="you@example.com"
+                 type="email"
+  placeholder="you@example.com"
+  autoComplete="new-email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 onFocus={() => setFocusedField("email")}
@@ -158,8 +159,9 @@ export default function LoginPage() {
                 </Link>
               </div>
               <input
-                type="password"
-                placeholder="••••••••"
+                  type="password"
+  placeholder="At least 8 characters"
+  autoComplete="new-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 onFocus={() => setFocusedField("password")}
