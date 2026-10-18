@@ -32,6 +32,7 @@ export default function DashboardPage() {
   const [chats, setChats] = useState<Chat[]>([]);
   const [activeChatId, setActiveChatId] = useState<string | null>(null);
   const [input, setInput] = useState("");
+  const [greeting, setGreeting] = useState("morning");
   const [loading, setLoading] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -115,6 +116,8 @@ export default function DashboardPage() {
       )
     );
     setLoading(false);
+      const h = new Date().getHours();
+      setGreeting(h < 12 ? "morning" : h < 17 ? "afternoon" : "evening");
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -308,7 +311,7 @@ export default function DashboardPage() {
                   >{mode === "build" ? "⚡" : "✦"}</motion.div>
                   <h1 style={{ color: "#fff", fontSize: "1.6rem", fontWeight: 800, letterSpacing: "-0.03em", fontFamily: "var(--font-display)", margin: "0 0 0.5rem" }}>
                     {mode === "build"
-                      ? `Good ${new Date().getHours() < 12 ? "morning" : new Date().getHours() < 17 ? "afternoon" : "evening"}, ${getUserName().split(" ")[0]}`
+                      ? `Good ${greeting}, ${getUserName().split(" ")[0]}`
                       : "What are you creating today?"}
                   </h1>
                   <p style={{ color: "rgba(255,255,255,0.35)", fontSize: "0.95rem", fontFamily: "var(--font-body)", margin: 0 }}>
