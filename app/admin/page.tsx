@@ -86,9 +86,19 @@ export default function AdminPage() {
 
   useEffect(() => {
   const init = async () => {
+    // Wait for Supabase to restore the session from storage
     const { data: { session } } = await supabase.auth.getSession();
-    if (!session) { router.push("/login"); return; }
-    if (session.user.email !== ADMIN_EMAIL) { router.push("/dashboard"); return; }
+
+    if (!session) {
+      router.push("/login");
+      return;
+    }
+
+    if (session.user.email !== ADMIN_EMAIL) {
+      router.push("/dashboard");
+      return;
+    }
+
     setAdminUser(session.user);
 
     const res = await fetch("/api/admin/users", {
@@ -106,6 +116,7 @@ export default function AdminPage() {
     setNow(new Date());
     setLoading(false);
   };
+
   init();
 }, []);
 
@@ -178,7 +189,7 @@ const [now, setNow] = useState<Date | null>(null);
     return { label: "Email", color: "#2dd4bf", bg: "rgba(45,212,191,0.1)" };
   };
 
-  if (loading) return (
+  if (checking || loading) return (
     <div style={{ minHeight: "100vh", background: "#1E2025", display: "flex", alignItems: "center", justifyContent: "center" }}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "1rem" }}>
         <motion.div animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
