@@ -16,7 +16,7 @@ type SupabaseUser = {
   user_metadata: { full_name?: string; avatar_url?: string; name?: string };
 };
 
-const ADMIN_EMAIL = "patrickwalshak1@gmail.com";
+const ADMIN_EMAIL = "walshakx@gmail.com";
 
 function Spinner() {
   return (

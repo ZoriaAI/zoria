@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
-const ADMIN_EMAIL = "patrickwalshak1@gmail.com";
+const ADMIN_EMAIL = "walshakx@gmail.com";
 
 export async function GET(req: Request) {
   const authHeader = req.headers.get("authorization");
