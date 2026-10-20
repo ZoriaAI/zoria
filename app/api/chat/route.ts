@@ -12,19 +12,16 @@ export async function POST(req: NextRequest) {
       : "You are ZoriaAI, a creative content strategist. Help creators write LinkedIn posts, tweets, emails, YouTube scripts, and other content. Be engaging, punchy, and tailor content to each platform's style.";
 
     const model = genAI.getGenerativeModel({
-      model: "gemini-1.5-flash",
+      model: "gemini-3.8-flash",
       systemInstruction: systemPrompt,
     });
 
-    const history = messages.slice(0, -1).map((m: any) => ({
+    const contents = messages.map((m: any) => ({
       role: m.role === "assistant" ? "model" : "user",
       parts: [{ text: m.content }],
     }));
 
-    const lastMessage = messages[messages.length - 1].content;
-
-    const chat = model.startChat({ history });
-    const result = await chat.sendMessage(lastMessage);
+    const result = await model.generateContent({ contents });
     const reply = result.response.text();
 
     return NextResponse.json({ reply });
