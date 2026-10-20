@@ -96,13 +96,17 @@ export default function DashboardPage() {
 
     if (textareaRef.current) textareaRef.current.style.height = "auto";
 
-    // TODO: Replace with real API call
-    // const res = await fetch("/api/chat", { method: "POST", body: JSON.stringify({ messages, mode }) });
-    await new Promise((r) => setTimeout(r, 1500));
-    const mockResponse =
-      mode === "build"
-        ? "I can see the issue in your code. This looks like a common TypeScript error where the type doesn't match what's expected.\n\n**Root cause:** The variable is being used before it's defined or the type inference is failing.\n\n**Fix:**\n```typescript\n// Add explicit type annotation\nconst value: string = getData() ?? '';\n```\n\nThis will resolve the error because we're explicitly telling TypeScript what type to expect, and the nullish coalescing operator (`??`) handles the case where `getData()` returns null or undefined.\n\nPaste your actual error message and I'll give you the exact fix."
-        : "Here's your content ready for every platform:\n\n**Twitter/X:**\n\"Just shipped something new. Here's what I learned building it... 🧵\"\n\n**LinkedIn:**\n\"After weeks of building, I'm excited to share what I've been working on.\"\n\n**Instagram:**\n\"New thing. New lessons. New energy. ✨\"\n\nPaste your actual idea and I'll write real content for you.";
+    const chatMessages = chats.find(ch => ch.id === currentChatId)?.messages ?? [];
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        messages: [...chatMessages, userMessage].map(m => ({ role: m.role, content: m.content })),
+        mode,
+      }),
+    });
+    const data = await res.json();
+    const mockResponse = data.reply ?? "Sorry, something went wrong. Please try again.";
 
     const assistantMessage: Message = {
       role: "assistant",
