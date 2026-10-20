@@ -5,9 +5,10 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import ZoriaLogo from "@/components/ZoriaLogo";
 import { supabase } from "@/lib/supabase";
+import ReactMarkdown from "react-markdown";
 
 type Message = { role: "user" | "assistant"; content: string; id: string };
-type Chat = { id: string; title: string; preview: string; timestamp: string; messages: Message[] };
+type Chat = { id: string; title: string; preview: string; timestamp: string; messages: Message[]; mode?: string };
 type Mode = "build" | "create";
 
 const BUILD_SUGGESTIONS = [
@@ -41,9 +42,28 @@ export default function DashboardPage() {
   const activeChat = chats.find((c) => c.id === activeChatId) ?? null;
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => {
-      if (!data.user) router.push("/login");
-      else setUser(data.user);
+    supabase.auth.getUser().then(async ({ data }) => {
+      if (!data.user) { router.push("/login"); return; }
+      setUser(data.user);
+      // Load existing chats
+      const { data: chatRows } = await supabase
+        .from("chats")
+        .select("*, messages(*)")
+        .eq("user_id", data.user.id)
+        .order("created_at", { ascending: false });
+      if (chatRows) {
+        const loaded = chatRows.map((ch: any) => ({
+          id: ch.id,
+          title: ch.title,
+          mode: ch.mode,
+          preview: ch.messages?.[0]?.content?.slice(0, 60) ?? "",
+          timestamp: new Date(ch.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+          messages: (ch.messages ?? [])
+            .sort((a: any, b: any) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())
+            .map((m: any) => ({ id: m.id, role: m.role, content: m.content })),
+        }));
+        setChats(loaded);
+      }
     });
   }, []);
 
@@ -73,10 +93,16 @@ export default function DashboardPage() {
 
     let currentChatId = activeChatId;
     if (!currentChatId) {
-      const newId = Date.now().toString();
+      const { data: { user } } = await supabase.auth.getUser();
+      const title = input.trim().slice(0, 40) + (input.length > 40 ? "…" : "");
+      const { data: newChatRow } = await supabase
+        .from("chats")
+        .insert({ user_id: user!.id, title, mode })
+        .select()
+        .single();
+      const newId = newChatRow?.id ?? Date.now().toString();
       const newChat: Chat = {
-        id: newId,
-        title: input.trim().slice(0, 40) + (input.length > 40 ? "…" : ""),
+        id: newId, title,
         preview: input.trim().slice(0, 60),
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
         messages: [],
@@ -93,6 +119,8 @@ export default function DashboardPage() {
     );
     setInput("");
     setLoading(true);
+    // Save user message to Supabase
+    await supabase.from("messages").insert({ chat_id: currentChatId, role: "user", content: userMessage.content });
 
     if (textareaRef.current) textareaRef.current.style.height = "auto";
 
@@ -119,6 +147,8 @@ export default function DashboardPage() {
         c.id === currentChatId ? { ...c, messages: [...c.messages, assistantMessage] } : c
       )
     );
+    // Save assistant message to Supabase
+    await supabase.from("messages").insert({ chat_id: currentChatId, role: "assistant", content: assistantMessage.content });
     setLoading(false);
       const h = new Date().getHours();
       setGreeting(h < 12 ? "morning" : h < 17 ? "afternoon" : "evening");
@@ -358,8 +388,23 @@ export default function DashboardPage() {
                       background: msg.role === "user" ? "linear-gradient(135deg,rgba(96,165,250,0.15),rgba(167,139,250,0.1))" : "rgba(255,255,255,0.04)",
                       border: `1px solid ${msg.role === "user" ? "rgba(96,165,250,0.2)" : "rgba(255,255,255,0.07)"}`,
                       color: msg.role === "user" ? "#e2e8f0" : "rgba(255,255,255,0.85)",
-                      fontSize: "0.9rem", lineHeight: 1.65, fontFamily: "var(--font-body)", whiteSpace: "pre-wrap",
-                    }}>{msg.content}</div>
+                      fontSize: "0.9rem", lineHeight: 1.65, fontFamily: "var(--font-body)",
+                    }}>
+                      {msg.role === "user" ? msg.content : (
+                        <ReactMarkdown components={{
+                          p: ({children}) => <p style={{margin: "0 0 0.75rem", lastChild: "margin:0"}}>{children}</p>,
+                          strong: ({children}) => <strong style={{color: "#fff", fontWeight: 700}}>{children}</strong>,
+                          code: ({inline, children}: any) => inline
+                            ? <code style={{background: "rgba(96,165,250,0.15)", color: "#93c5fd", padding: "2px 6px", borderRadius: "4px", fontSize: "0.85em", fontFamily: "monospace"}}>{children}</code>
+                            : <pre style={{background: "rgba(0,0,0,0.4)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "10px", padding: "1rem", overflowX: "auto", margin: "0.75rem 0"}}><code style={{color: "#e2e8f0", fontSize: "0.85rem", fontFamily: "monospace"}}>{children}</code></pre>,
+                          ul: ({children}) => <ul style={{paddingLeft: "1.25rem", margin: "0.5rem 0"}}>{children}</ul>,
+                          ol: ({children}) => <ol style={{paddingLeft: "1.25rem", margin: "0.5rem 0"}}>{children}</ol>,
+                          li: ({children}) => <li style={{marginBottom: "0.25rem"}}>{children}</li>,
+                          h3: ({children}) => <h3 style={{color: "#fff", fontWeight: 700, fontSize: "1rem", margin: "1rem 0 0.5rem"}}>{children}</h3>,
+                          h2: ({children}) => <h2 style={{color: "#fff", fontWeight: 700, fontSize: "1.1rem", margin: "1rem 0 0.5rem"}}>{children}</h2>,
+                        }}>{msg.content}</ReactMarkdown>
+                      )}
+                    </div>
                     {msg.role === "user" && (
                       <div style={{ width: 32, height: 32, borderRadius: "50%", flexShrink: 0, background: "linear-gradient(135deg,#a78bfa,#2dd4bf)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.7rem", fontWeight: 700, color: "#0a0f1e", marginTop: 2, overflow: "hidden" }}>
                         {getUserAvatar() ? <img src={getUserAvatar()} style={{ width: "100%", height: "100%", objectFit: "cover" }} alt="you" /> : getUserInitials()}
