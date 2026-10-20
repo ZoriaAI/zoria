@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
       : "You are ZoriaAI, a creative content strategist. Help creators write LinkedIn posts, tweets, emails, YouTube scripts, and other content. Be engaging, punchy, and tailor content to each platform's style.";
 
     const model = genAI.getGenerativeModel({
-      model: "gemini-3.8-flash",
+      model: "gemini-flash-latest",
       systemInstruction: systemPrompt,
     });
 
