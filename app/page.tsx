@@ -125,8 +125,8 @@ function MagButton({ children, href, variant = "primary" }: {
 
 /* ── Testimonial data ─────────────────────────── */
 const TESTIMONIALS = [
-  { name: "Adewale Okonkwo", role: "Full-Stack Dev", text: "I paste my Cursor AI errors into ZoriaAI Build and it explains exactly what went wrong, every single time. It's like having a senior dev on call.", avatar: "AO", color: "#a78bfa" },
-  { name: "Sade Bello", role: "Content Creator", text: "ZoriaAI Create turned my 10-minute YouTube idea into a thread, a reel script, and a newsletter draft in under 2 minutes. Unbelievable.", avatar: "SB", color: "#2dd4bf" },
+  { name: "walshak X22", role: "Builder & Creator", text: "I built ZoriaAI because I was tired of switching between tools. One workspace for debugging my code and creating my content — that's the vision.", avatar: "WX", color: "#a78bfa" },
+  { name: "You?", role: "Early Adopter", text: "ZoriaAI is just getting started. Be one of the first builders to try it and shape what it becomes.", avatar: "?", color: "#2dd4bf" },
   { name: "Chukwuemeka Eze", role: "Indie Hacker", text: "I've been vibe-coding for 6 months. ZoriaAI Build is the first tool that actually makes me understand my own codebase.", avatar: "CE", color: "#60a5fa" },
   { name: "Blessing Adeyemi", role: "Digital Creator", text: "I used to spend 3 hours repurposing content. Now it's 15 minutes. ZoriaAI Create changed my whole workflow.", avatar: "BA", color: "#f472b6" },
 ];
@@ -134,6 +134,15 @@ const TESTIMONIALS = [
 /* ── Main page ────────────────────────────────── */
 export default function HomePage() {
   const [scrolled, setScrolled] = useState(false);
+  const [userCount, setUserCount] = useState<number>(0);
+
+  useEffect(() => {
+    // Fetch real user count from public API
+    fetch("/api/user-count")
+      .then(r => r.json())
+      .then(d => { if (d.count) setUserCount(d.count); })
+      .catch(() => {});
+  }, []);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const { scrollY } = useScroll();
@@ -511,7 +520,7 @@ export default function HomePage() {
             { n: 66, s: "%", label: "of devs frustrated by AI code that almost works" },
             { n: 10, s: "+", label: "tools replaced by one ZoriaAI workspace" },
             { n: 3, s: "×", label: "faster content output for creators" },
-            { n: 200, s: "+", label: "developers already building with ZoriaAI" },
+            { n: userCount || 2, s: "+", label: "developers already building with ZoriaAI" },
           ].map((stat) => (
             <motion.div key={stat.label} variants={fadeUp} style={{ padding: "1.5rem 1rem" }}>
               <div className="font-display" style={{ fontSize: "clamp(2rem, 4vw, 3.5rem)", fontWeight: 800, lineHeight: 1, background: "linear-gradient(135deg,#60a5fa,#a78bfa)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text", marginBottom: "0.75rem" }}>
@@ -558,7 +567,7 @@ export default function HomePage() {
       <section style={{ padding: "6rem 2rem", background: "rgba(255,255,255,0.01)", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
         <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-80px" }} style={{ maxWidth: "1100px", margin: "0 auto" }}>
           <motion.h2 variants={fadeUp} className="font-display" style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 800, letterSpacing: "-0.03em", textAlign: "center", marginBottom: "3rem" }}>
-            Loved by builders
+            Early builders
           </motion.h2>
           <motion.div variants={stagger} className="testimonials-grid"
             style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: "1.25rem" }}
