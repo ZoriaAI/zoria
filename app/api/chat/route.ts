@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
     }));
 
     const result = await model.generateContent({ contents });
-    const reply = result.response.text();
+    const reply = result.response.text(); 
 
     return NextResponse.json({ reply });
   } catch (error: any) {
