@@ -30,6 +30,7 @@ function AnimatedBackground() {
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 0, overflow: "hidden", pointerEvents: "none" }}>
       <AnimatedBackground />
+      <AnimatedBackground />
       <motion.div
         animate={{ x: [0,80,-40,0], y: [0,-60,40,0], scale: [1,1.2,0.9,1] }}
         transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
@@ -57,11 +58,30 @@ function AnimatedBackground() {
   );
 }
 
+
+
+async function generateChatTitle(firstMessage: string): Promise<string> {
+  try {
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        messages: [{ role: "user", content: firstMessage }],
+        mode: "title",
+      }),
+    });
+    const data = await res.json();
+    return data.reply?.slice(0, 50) || firstMessage.slice(0, 40);
+  } catch {
+    return firstMessage.slice(0, 40);
+  }
+}
+
 export default function DashboardPage() {
+  const [inputFocused, setInputFocused] = useState(false);
   const router = useRouter();
   const [mode, setMode] = useState<Mode>("build");
-  const [inputFocused, setInputFocused] = useState(false);
-  const [user, setUser] = useState<any>(null);
+    const [user, setUser] = useState<any>(null);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [chats, setChats] = useState<Chat[]>([]);
   const [activeChatId, setActiveChatId] = useState<string | null>(null);
@@ -394,7 +414,7 @@ export default function DashboardPage() {
                       onClick={() => setInput(text)}
                       style={{
                         padding: "0.85rem 1rem", borderRadius: "12px",
-                        border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)",
+                        border: `1px solid ${inputFocused ? "rgba(96,165,250,0.5)" : "rgba(255,255,255,0.08)"}`, boxShadow: inputFocused ? "0 0 0 3px rgba(96,165,250,0.1), 0 0 30px rgba(96,165,250,0.08)" : "none", transition: "all 0.2s", background: "rgba(255,255,255,0.03",
                         color: "rgba(255,255,255,0.65)", fontSize: "0.83rem",
                         fontFamily: "var(--font-body)", cursor: "pointer",
                         textAlign: "left", lineHeight: 1.4,
@@ -467,6 +487,8 @@ export default function DashboardPage() {
             <textarea
               ref={textareaRef}
               value={input}
+              onFocus={() => setInputFocused(true)}
+              onBlur={() => setInputFocused(false)}
               onFocus={() => setInputFocused(true)}
               onBlur={() => setInputFocused(false)}
               onChange={(e) => { setInput(e.target.value); autoResize(); }}

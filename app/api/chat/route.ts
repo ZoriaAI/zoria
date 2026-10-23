@@ -7,6 +7,13 @@ export async function POST(req: NextRequest) {
   try {
     const { messages, mode } = await req.json();
 
+    if (mode === "title") {
+      const model = genAI.getGenerativeModel({ model: "gemini-flash-latest" });
+      const result = await model.generateContent({
+        contents: [{ role: "user", parts: [{ text: `Give this chat a short title of 4-5 words max. No quotes, no punctuation at the end. Message: "${messages[0]?.content}"` }] }]
+      });
+      return NextResponse.json({ reply: result.response.text().trim() });
+    }
     const systemPrompt = mode === "build"
       ? "You are ZoriaAI, an expert software engineer assistant. Help developers debug code, fix errors, review code, and solve technical problems. Be concise, precise, and always show code examples when relevant. Format code with proper markdown code blocks."
       : "You are ZoriaAI, a creative content strategist. Help creators write LinkedIn posts, tweets, emails, YouTube scripts, and other content. Be engaging, punchy, and tailor content to each platform's style.";
