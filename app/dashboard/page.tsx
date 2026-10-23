@@ -392,7 +392,7 @@ export default function DashboardPage() {
                     }}>
                       {msg.role === "user" ? msg.content : (
                         <ReactMarkdown components={{
-                          p: ({children}) => <p style={{margin: "0 0 0.75rem", lastChild: "margin:0"}}>{children}</p>,
+                          p: ({node, children}: any) => <div style={{margin: "0 0 1rem"}}>{children}</div>,
                           strong: ({children}) => <strong style={{color: "#fff", fontWeight: 700}}>{children}</strong>,
                           code: ({inline, children}: any) => inline
                             ? <code style={{background: "rgba(96,165,250,0.15)", color: "#93c5fd", padding: "2px 6px", borderRadius: "4px", fontSize: "0.85em", fontFamily: "monospace"}}>{children}</code>
