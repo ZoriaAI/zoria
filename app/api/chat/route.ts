@@ -2,13 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY!);
+const MODELS = ["gemini-2.0-flash", "gemini-1.5-flash", "gemini-flash-latest"];
 
 export async function POST(req: NextRequest) {
   try {
     const { messages, mode } = await req.json();
 
     if (mode === "title") {
-      const model = genAI.getGenerativeModel({ model: "gemini-flash-latest" });
+      const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
       const result = await model.generateContent({
         contents: [{ role: "user", parts: [{ text: `Give this chat a short title of 4-5 words max. No quotes, no punctuation at the end. Message: "${messages[0]?.content}"` }] }]
       });
