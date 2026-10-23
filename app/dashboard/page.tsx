@@ -27,6 +27,17 @@ const CREATE_SUGGESTIONS = [
 
 
 function AnimatedBackground() {
+
+  const deleteMessage = async (msgId: string) => {
+    if (!activeChat) return;
+    await supabase.from("messages").delete().eq("id", msgId);
+    setChats(prev => prev.map(chat =>
+      chat.id === activeChat.id
+        ? { ...chat, messages: chat.messages.filter(m => m.id !== msgId) }
+        : chat
+    ));
+  };
+
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 0, overflow: "hidden", pointerEvents: "none" }}>
       <AnimatedBackground />
@@ -78,6 +89,7 @@ async function generateChatTitle(firstMessage: string): Promise<string> {
 }
 
 export default function DashboardPage() {
+  const [hoveredMsg, setHoveredMsg] = useState<string | null>(null);
   const [inputFocused, setInputFocused] = useState(false);
   const router = useRouter();
   const [mode, setMode] = useState<Mode>("build");
@@ -430,7 +442,9 @@ export default function DashboardPage() {
               >
                 {activeChat.messages.map((msg) => (
                   <motion.div key={msg.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-                    style={{ padding: "1.5rem 0", borderBottom: "1px solid rgba(255,255,255,0.04)", display: "flex", gap: "1rem", alignItems: "flex-start", flexDirection: msg.role === "user" ? "row-reverse" : "row" }}
+                    style={{ padding: "1.5rem 0", borderBottom: "1px solid rgba(255,255,255,0.04)", display: "flex", gap: "1rem", alignItems: "flex-start", flexDirection: msg.role === "user" ? "row-reverse" : "row", position: "relative" }}
+                    onMouseEnter={() => setHoveredMsg(msg.id)}
+                    onMouseLeave={() => setHoveredMsg(null)}
                   >
                     <div style={{ flexShrink: 0, marginTop: 2 }}>
                       {msg.role === "assistant" ? (
@@ -445,6 +459,17 @@ export default function DashboardPage() {
                       <div style={{ fontSize: "0.78rem", fontWeight: 600, color: "rgba(255,255,255,0.35)", marginBottom: "0.4rem", textAlign: msg.role === "user" ? "right" : "left" }}>
                         {msg.role === "assistant" ? "ZoriaAI" : getUserName().split(" ")[0]}
                       </div>
+                      {hoveredMsg === msg.id && (
+                        <motion.button
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          onClick={() => deleteMessage(msg.id)}
+                          style={{ position: "absolute", top: "1rem", right: msg.role === "user" ? "auto" : "0", left: msg.role === "user" ? "0" : "auto", background: "rgba(255,59,59,0.1)", border: "1px solid rgba(255,59,59,0.2)", borderRadius: "6px", padding: "3px 8px", cursor: "pointer", fontSize: "0.75rem", color: "rgba(255,100,100,0.8)", display: "flex", alignItems: "center", gap: "4px" }}
+                          whileHover={{ background: "rgba(255,59,59,0.2)" }}
+                        >
+                          🗑 Delete
+                        </motion.button>
+                      )}
                       {msg.role === "user" ? (
                         <div style={{ display: "inline-block", padding: "0.75rem 1.1rem", background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.09)", borderRadius: "14px 14px 4px 14px", color: "#e2e8f0", fontSize: "0.95rem", lineHeight: 1.65, whiteSpace: "pre-wrap", maxWidth: "85%", float: "right" }}>{msg.content}</div>
                       ) : (
