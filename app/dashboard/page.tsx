@@ -25,9 +25,42 @@ const CREATE_SUGGESTIONS = [
   { icon: "🎬", text: "Create a YouTube script for a tutorial video" },
 ];
 
+
+function AnimatedBackground() {
+  return (
+    <div style={{ position: "fixed", inset: 0, zIndex: 0, overflow: "hidden", pointerEvents: "none" }}>
+      <AnimatedBackground />
+      <motion.div
+        animate={{ x: [0,80,-40,0], y: [0,-60,40,0], scale: [1,1.2,0.9,1] }}
+        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+        style={{ position:"absolute", top:"10%", left:"15%", width:500, height:500, borderRadius:"50%",
+          background:"radial-gradient(circle, rgba(96,165,250,0.08) 0%, transparent 70%)", filter:"blur(40px)" }}
+      />
+      <motion.div
+        animate={{ x: [0,-60,50,0], y: [0,80,-30,0], scale: [1,0.8,1.3,1] }}
+        transition={{ duration: 22, repeat: Infinity, ease: "easeInOut", delay: 3 }}
+        style={{ position:"absolute", top:"40%", right:"10%", width:600, height:600, borderRadius:"50%",
+          background:"radial-gradient(circle, rgba(167,139,250,0.08) 0%, transparent 70%)", filter:"blur(50px)" }}
+      />
+      <motion.div
+        animate={{ x: [0,40,-80,0], y: [0,60,-20,0], scale: [1,1.1,0.95,1] }}
+        transition={{ duration: 25, repeat: Infinity, ease: "easeInOut", delay: 6 }}
+        style={{ position:"absolute", bottom:"10%", left:"30%", width:400, height:400, borderRadius:"50%",
+          background:"radial-gradient(circle, rgba(45,212,191,0.06) 0%, transparent 70%)", filter:"blur(40px)" }}
+      />
+      <div style={{
+        position:"absolute", inset:0,
+        backgroundImage:"linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px)",
+        backgroundSize:"60px 60px",
+      }} />
+    </div>
+  );
+}
+
 export default function DashboardPage() {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>("build");
+  const [inputFocused, setInputFocused] = useState(false);
   const [user, setUser] = useState<any>(null);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [chats, setChats] = useState<Chat[]>([]);
@@ -213,7 +246,7 @@ export default function DashboardPage() {
           ) : (
             <>
               <p style={{ color: "rgba(255,255,255,0.25)", fontSize: "0.72rem", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase", marginBottom: "0.5rem", fontFamily: "var(--font-body)" }}>Recent</p>
-              {chats.map((chat) => (
+              {chats.map((chat, chatIdx) => (
                 <motion.button
                   key={chat.id}
                   whileHover={{ background: "rgba(255,255,255,0.06)" }}
@@ -434,6 +467,8 @@ export default function DashboardPage() {
             <textarea
               ref={textareaRef}
               value={input}
+              onFocus={() => setInputFocused(true)}
+              onBlur={() => setInputFocused(false)}
               onChange={(e) => { setInput(e.target.value); autoResize(); }}
               onKeyDown={handleKeyDown}
               placeholder={mode === "build" ? "Paste your error, code, or describe the bug…" : "Drop your idea, topic, or content brief…"}
