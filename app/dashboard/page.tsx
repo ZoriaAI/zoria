@@ -373,53 +373,51 @@ export default function DashboardPage() {
               </motion.div>
             ) : (
               <motion.div key="messages" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                style={{ maxWidth: 720, margin: "0 auto", width: "100%", display: "flex", flexDirection: "column", gap: "1.5rem" }}
+                style={{ maxWidth: 760, margin: "0 auto", width: "100%", display: "flex", flexDirection: "column", paddingBottom: "2rem" }}
               >
                 {activeChat.messages.map((msg) => (
-                  <motion.div key={msg.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
-                    style={{ display: "flex", justifyContent: msg.role === "user" ? "flex-end" : "flex-start", gap: "0.75rem", alignItems: "flex-start" }}
+                  <motion.div key={msg.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+                    style={{ padding: "1.5rem 0", borderBottom: "1px solid rgba(255,255,255,0.04)", display: "flex", gap: "1rem", alignItems: "flex-start", flexDirection: msg.role === "user" ? "row-reverse" : "row" }}
                   >
-                    {msg.role === "assistant" && (
-                      <div style={{ width: 32, height: 32, borderRadius: "50%", flexShrink: 0, background: "linear-gradient(135deg,#60a5fa,#a78bfa)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.8rem", fontWeight: 700, color: "#0a0f1e", marginTop: 2 }}>Z</div>
-                    )}
-                    <div style={{
-                      maxWidth: "75%", padding: "0.85rem 1.1rem",
-                      borderRadius: msg.role === "user" ? "18px 18px 4px 18px" : "4px 18px 18px 18px",
-                      background: msg.role === "user" ? "linear-gradient(135deg,rgba(96,165,250,0.15),rgba(167,139,250,0.1))" : "rgba(255,255,255,0.04)",
-                      border: `1px solid ${msg.role === "user" ? "rgba(96,165,250,0.2)" : "rgba(255,255,255,0.07)"}`,
-                      color: msg.role === "user" ? "#e2e8f0" : "rgba(255,255,255,0.85)",
-                      fontSize: "0.9rem", lineHeight: 1.65, fontFamily: "var(--font-body)",
-                    }}>
-                      {msg.role === "user" ? msg.content : (
-                        <ReactMarkdown components={{
-                          p: ({node, children}: any) => <div style={{margin: "0 0 1rem"}}>{children}</div>,
-                          strong: ({children}) => <strong style={{color: "#fff", fontWeight: 700}}>{children}</strong>,
-                          code: ({inline, children}: any) => inline
-                            ? <code style={{background: "rgba(96,165,250,0.15)", color: "#93c5fd", padding: "2px 6px", borderRadius: "4px", fontSize: "0.85em", fontFamily: "monospace"}}>{children}</code>
-                            : <pre style={{background: "rgba(0,0,0,0.4)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "10px", padding: "1rem", overflowX: "auto", margin: "0.75rem 0"}}><code style={{color: "#e2e8f0", fontSize: "0.85rem", fontFamily: "monospace"}}>{children}</code></pre>,
-                          ul: ({children}) => <ul style={{paddingLeft: "1.25rem", margin: "0.5rem 0"}}>{children}</ul>,
-                          ol: ({children}) => <ol style={{paddingLeft: "1.25rem", margin: "0.5rem 0"}}>{children}</ol>,
-                          li: ({children}) => <li style={{marginBottom: "0.25rem"}}>{children}</li>,
-                          h3: ({children}) => <h3 style={{color: "#fff", fontWeight: 700, fontSize: "1rem", margin: "1rem 0 0.5rem"}}>{children}</h3>,
-                          h2: ({children}) => <h2 style={{color: "#fff", fontWeight: 700, fontSize: "1.1rem", margin: "1rem 0 0.5rem"}}>{children}</h2>,
-                        }}>{msg.content}</ReactMarkdown>
+                    <div style={{ flexShrink: 0, marginTop: 2 }}>
+                      {msg.role === "assistant" ? (
+                        <div style={{ width: 34, height: 34, borderRadius: "10px", background: "linear-gradient(135deg,#60a5fa,#a78bfa)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.85rem", fontWeight: 800, color: "#0a0f1e" }}>Z</div>
+                      ) : (
+                        <div style={{ width: 34, height: 34, borderRadius: "10px", background: "linear-gradient(135deg,#a78bfa,#2dd4bf)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.75rem", fontWeight: 700, color: "#0a0f1e", overflow: "hidden" }}>
+                          {getUserAvatar() ? <img src={getUserAvatar()} style={{ width: "100%", height: "100%", objectFit: "cover" }} alt="" /> : getUserInitials()}
+                        </div>
                       )}
                     </div>
-                    {msg.role === "user" && (
-                      <div style={{ width: 32, height: 32, borderRadius: "50%", flexShrink: 0, background: "linear-gradient(135deg,#a78bfa,#2dd4bf)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.7rem", fontWeight: 700, color: "#0a0f1e", marginTop: 2, overflow: "hidden" }}>
-                        {getUserAvatar() ? <img src={getUserAvatar()} style={{ width: "100%", height: "100%", objectFit: "cover" }} alt="you" /> : getUserInitials()}
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontSize: "0.78rem", fontWeight: 600, color: "rgba(255,255,255,0.35)", marginBottom: "0.4rem", textAlign: msg.role === "user" ? "right" : "left" }}>
+                        {msg.role === "assistant" ? "ZoriaAI" : getUserName().split(" ")[0]}
                       </div>
-                    )}
+                      {msg.role === "user" ? (
+                        <div style={{ display: "inline-block", padding: "0.75rem 1.1rem", background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.09)", borderRadius: "14px 14px 4px 14px", color: "#e2e8f0", fontSize: "0.95rem", lineHeight: 1.65, whiteSpace: "pre-wrap", maxWidth: "85%", float: "right" }}>{msg.content}</div>
+                      ) : (
+                        <div style={{ color: "rgba(255,255,255,0.88)", fontSize: "0.95rem", lineHeight: 1.75 }}>
+                          <ReactMarkdown components={{
+                            p: ({node, children}: any) => <div style={{margin: "0 0 1rem"}}>{children}</div>,
+                            strong: ({children}) => <strong style={{color: "#fff", fontWeight: 700}}>{children}</strong>,
+                            code: ({inline, children}: any) => inline ? <code style={{background: "rgba(96,165,250,0.12)", color: "#93c5fd", padding: "2px 7px", borderRadius: "5px", fontSize: "0.88em", fontFamily: "monospace"}}>{children}</code> : <pre style={{background: "#0d1117", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "10px", padding: "1.1rem 1.25rem", overflowX: "auto", margin: "1rem 0"}}><code style={{color: "#e2e8f0", fontSize: "0.88rem", fontFamily: "monospace", lineHeight: 1.7}}>{children}</code></pre>,
+                            ul: ({children}) => <ul style={{paddingLeft: "1.5rem", margin: "0.5rem 0 1rem"}}>{children}</ul>,
+                            ol: ({children}) => <ol style={{paddingLeft: "1.5rem", margin: "0.5rem 0 1rem"}}>{children}</ol>,
+                            li: ({children}) => <li style={{marginBottom: "0.4rem"}}>{children}</li>,
+                            h1: ({children}) => <h1 style={{color: "#fff", fontWeight: 700, fontSize: "1.3rem", margin: "1.25rem 0 0.6rem"}}>{children}</h1>,
+                            h2: ({children}) => <h2 style={{color: "#fff", fontWeight: 700, fontSize: "1.15rem", margin: "1.25rem 0 0.5rem"}}>{children}</h2>,
+                            h3: ({children}) => <h3 style={{color: "#fff", fontWeight: 600, fontSize: "1rem", margin: "1rem 0 0.4rem"}}>{children}</h3>,
+                          }}>{msg.content}</ReactMarkdown>
+                        </div>
+                      )}
+                    </div>
                   </motion.div>
                 ))}
-
                 {loading && (
-                  <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} style={{ display: "flex", gap: "0.75rem", alignItems: "flex-start" }}>
-                    <div style={{ width: 32, height: 32, borderRadius: "50%", background: "linear-gradient(135deg,#60a5fa,#a78bfa)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.8rem", fontWeight: 700, color: "#0a0f1e" }}>Z</div>
-                    <div style={{ padding: "0.85rem 1.1rem", borderRadius: "4px 18px 18px 18px", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)", display: "flex", gap: "5px", alignItems: "center" }}>
+                  <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} style={{ padding: "1.5rem 0", display: "flex", gap: "1rem", alignItems: "flex-start" }}>
+                    <div style={{ width: 34, height: 34, borderRadius: "10px", background: "linear-gradient(135deg,#60a5fa,#a78bfa)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.85rem", fontWeight: 800, color: "#0a0f1e", flexShrink: 0 }}>Z</div>
+                    <div style={{ paddingTop: "0.5rem", display: "flex", gap: "5px", alignItems: "center" }}>
                       {[0, 1, 2].map((i) => (
-                        <motion.div key={i} animate={{ opacity: [0.3, 1, 0.3], y: [0, -4, 0] }} transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.15 }}
-                          style={{ width: 6, height: 6, borderRadius: "50%", background: "#60a5fa" }} />
+                        <motion.div key={i} animate={{ opacity: [0.3, 1, 0.3], y: [0, -4, 0] }} transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.15 }} style={{ width: 6, height: 6, borderRadius: "50%", background: "#60a5fa" }} />
                       ))}
                     </div>
                   </motion.div>
