@@ -28,21 +28,11 @@ const CREATE_SUGGESTIONS = [
 
 function AnimatedBackground() {
 
-  const deleteMessage = async (msgId: string) => {
-    if (!activeChat) return;
-    await supabase.from("messages").delete().eq("id", msgId);
-    setChats(prev => prev.map(chat =>
-      chat.id === activeChat.id
-        ? { ...chat, messages: chat.messages.filter(m => m.id !== msgId) }
-        : chat
-    ));
-  };
+
 
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 0, overflow: "hidden", pointerEvents: "none" }}>
-      <AnimatedBackground />
-      <AnimatedBackground />
-      <motion.div
+            <motion.div
         animate={{ x: [0,80,-40,0], y: [0,-60,40,0], scale: [1,1.2,0.9,1] }}
         transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
         style={{ position:"absolute", top:"10%", left:"15%", width:500, height:500, borderRadius:"50%",
@@ -101,6 +91,16 @@ export default function DashboardPage() {
   const [greeting, setGreeting] = useState("morning");
   const [loading, setLoading] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+
+  const deleteMessage = async (msgId: string) => {
+    if (!activeChat) return;
+    await supabase.from("messages").delete().eq("id", msgId);
+    setChats(prev => prev.map(chat =>
+      chat.id === activeChat.id
+        ? { ...chat, messages: chat.messages.filter(m => m.id !== msgId) }
+        : chat
+    ));
+  };
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -343,6 +343,7 @@ export default function DashboardPage() {
 
   return (
     <div style={{ display: "flex", height: "100vh", background: "#1E2025", overflow: "hidden", fontFamily: "var(--font-body)" }}>
+      <AnimatedBackground />
       <Sidebar />
 
       <div style={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden", position: "relative" }}>
@@ -426,7 +427,7 @@ export default function DashboardPage() {
                       onClick={() => setInput(text)}
                       style={{
                         padding: "0.85rem 1rem", borderRadius: "12px",
-                        border: `1px solid ${inputFocused ? "rgba(96,165,250,0.5)" : "rgba(255,255,255,0.08)"}`, boxShadow: inputFocused ? "0 0 0 3px rgba(96,165,250,0.1), 0 0 30px rgba(96,165,250,0.08)" : "none", transition: "all 0.2s", background: "rgba(255,255,255,0.03",
+                        border: `1px solid ${inputFocused ? "rgba(96,165,250,0.5)" : "rgba(255,255,255,0.08)"}`, boxShadow: inputFocused ? "0 0 0 3px rgba(96,165,250,0.15), 0 0 40px rgba(96,165,250,0.15), 0 8px 32px rgba(0,0,0,0.5)" : "0 4px 24px rgba(0,0,0,0.4), 0 1px 4px rgba(0,0,0,0.3)", transition: "all 0.2s", background: "rgba(255,255,255,0.03",
                         color: "rgba(255,255,255,0.65)", fontSize: "0.83rem",
                         fontFamily: "var(--font-body)", cursor: "pointer",
                         textAlign: "left", lineHeight: 1.4,
@@ -465,7 +466,7 @@ export default function DashboardPage() {
                           animate={{ opacity: 1, scale: 1 }}
                           onClick={() => deleteMessage(msg.id)}
                           style={{ position: "absolute", top: "1rem", right: msg.role === "user" ? "auto" : "0", left: msg.role === "user" ? "0" : "auto", background: "rgba(255,59,59,0.1)", border: "1px solid rgba(255,59,59,0.2)", borderRadius: "6px", padding: "3px 8px", cursor: "pointer", fontSize: "0.75rem", color: "rgba(255,100,100,0.8)", display: "flex", alignItems: "center", gap: "4px" }}
-                          whileHover={{ background: "rgba(255,59,59,0.2)" }}
+                          whileHover={{ opacity: 0.8 }}
                         >
                           🗑 Delete
                         </motion.button>
