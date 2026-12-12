@@ -19,7 +19,7 @@ const HeroCanvas = dynamic(() => import("@/components/HeroCanvas"), {
 /* ── Motion variants ──────────────────────────── */
 const fadeUp = {
   hidden: { opacity: 0, y: 48 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: 'easeOut' } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: 'easeOut' as const } },
 };
 const stagger = {
   hidden: {},
@@ -27,11 +27,11 @@ const stagger = {
 };
 const fadeLeft = {
   hidden: { opacity: 0, x: -60 },
-  show: { opacity: 1, x: 0, transition: { duration: 0.9, ease: 'easeOut' } },
+  show: { opacity: 1, x: 0, transition: { duration: 0.9, ease: 'easeOut' as const } },
 };
 const fadeRight = {
   hidden: { opacity: 0, x: 60 },
-  show: { opacity: 1, x: 0, transition: { duration: 0.9, ease: 'easeOut' } },
+  show: { opacity: 1, x: 0, transition: { duration: 0.9, ease: 'easeOut' as const } },
 };
 
 /* ── Cycling word ──────────────────────────────── */
@@ -54,7 +54,7 @@ function CyclingWord() {
         initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
         animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
         exit={{ opacity: 0, y: -24, filter: "blur(8px)" }}
-        transition={{ duration: 0.5, ease: 'easeOut' }}
+        transition={{ duration: 0.5, ease: 'easeOut' as const }}
         style={{ color: WORDS[idx].color, display: "inline-block" }}
       >
         {WORDS[idx].text}
@@ -162,7 +162,7 @@ export default function HomePage() {
       <motion.nav
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7, ease: 'easeOut' }}
+        transition={{ duration: 0.7, ease: 'easeOut' as const }}
         style={{
           position: "fixed", top: 0, left: 0, right: 0, zIndex: 200,
           padding: "1.1rem 2.5rem",

@@ -236,7 +236,7 @@ export default function DashboardPage() {
     <motion.aside
       initial={false}
       animate={{ width: sidebarOpen ? 260 : 0, opacity: sidebarOpen ? 1 : 0 }}
-      transition={{ duration: 0.25, ease: 'easeOut' }}
+      transition={{ duration: 0.25, ease: 'easeOut' as const }}
       style={{
         height: "100vh", background: "#16181d",
         borderRight: "1px solid rgba(255,255,255,0.06)",
