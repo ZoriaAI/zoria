@@ -236,7 +236,7 @@ export default function DashboardPage() {
     <motion.aside
       initial={false}
       animate={{ width: sidebarOpen ? 260 : 0, opacity: sidebarOpen ? 1 : 0 }}
-      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.25, ease: 'easeOut' }}
       style={{
         height: "100vh", background: "#16181d",
         borderRight: "1px solid rgba(255,255,255,0.06)",
@@ -513,8 +513,6 @@ export default function DashboardPage() {
             <textarea
               ref={textareaRef}
               value={input}
-              onFocus={() => setInputFocused(true)}
-              onBlur={() => setInputFocused(false)}
               onFocus={() => setInputFocused(true)}
               onBlur={() => setInputFocused(false)}
               onChange={(e) => { setInput(e.target.value); autoResize(); }}
